@@ -6,7 +6,7 @@ function gateMessage(message){
 let userId;
 async function refresh(quiet=false){
  if(saving||loading||$('modal').open||(!quiet&&page==='access'))return;
- if(quiet&&(document.activeElement?.matches('input,textarea,select')||page==='access'))return;
+ if(quiet&&(document.activeElement?.matches('input,textarea,select')||page==='access'||extraPages[page]))return;
  loading=true;
  try{
   currentProfile=await getProfile(userId);
@@ -15,7 +15,7 @@ async function refresh(quiet=false){
  finally{loading=false}
 }
 async function start(){
- if(!db){gateMessage('Supabase belum dikonfigurasi. Ikuti README.');return}
+ if(!db){gateMessage(window.KKN_ERROR||'Supabase belum dikonfigurasi. Ikuti README.');return}
  try{
   const {data:session,error}=await db.auth.getSession();if(error)throw error;
   if(!session.session){location.replace('index.html');return}

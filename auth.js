@@ -20,7 +20,7 @@ async function profile(user){
  if(data.approved)location.replace('dashboard.html');
  else{await client.auth.signOut({scope:'local'});say('Akun belum disetujui. Hubungi admin Kelompok 48 untuk verifikasi identitas, lalu masuk kembali.');}
 }
-if(!client){say('Supabase belum dikonfigurasi. Ikuti README terlebih dahulu.',true);for(const x of document.querySelectorAll('.login-box input,.login-box button,.login-box select'))x.disabled=true}
+if(!client){say(window.KKN_ERROR||'Supabase belum dikonfigurasi. Ikuti README terlebih dahulu.',true);for(const x of document.querySelectorAll('.login-box input,.login-box button,.login-box select'))x.disabled=true}
 else{
  form.onsubmit=async e=>{
   e.preventDefault();if(busy)return;busy=true;submit.disabled=true;say('Memproses…');

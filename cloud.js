@@ -77,7 +77,7 @@ act=async function(a){
    field('role','Peran','select',p.role,[['member','Peserta'],['admin','Admin']])
   ],async v=>{
    const {error}=await db.rpc('kkn_manage_member',{p_user_id:p.id,p_approved:v.approved==='yes',p_division:v.division,p_role:v.role});
-   if(error)throw error;await loadAccounts();render();toast('Akses peserta diperbarui.');
+   if(error)throw error;await loadAccounts();await loadData();render();toast('Akses peserta diperbarui.');
   });return;
  }
  return baseAct(a);
