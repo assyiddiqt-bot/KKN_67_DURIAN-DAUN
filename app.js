@@ -18,7 +18,7 @@ const progName=id=>data.programs.find(x=>x.id===id)?.name||'Proker';
 const active=id=>data.loans.filter(x=>x.itemId===id&&!x.returned).reduce((s,x)=>s+Number(x.qty),0);
 const available=item=>item.condition==='Rusak'?0:Math.max(0,Number(item.qty)-active(item.id));
 const loanStatus=x=>x.returned?'Dikembalikan':x.due&&x.due<dateKey()?'Terlambat':'Dipinjam';
-const toast=s=>{$('toast').textContent=s;$('toast').style.display='block';clearTimeout(timer);timer=setTimeout(()=>$('toast').style.display='none',3300)};
+const toast=s=>{$('toast').textContent=s;$('toast').classList.toggle('v11-success',/tersimpan|disimpan|berhasil|diperbarui|dibuat|ditambahkan/i.test(s)&&!/gagal|tidak /i.test(s));$('toast').style.display='block';clearTimeout(timer);timer=setTimeout(()=>$('toast').style.display='none',3300)};
 const btn=(label,action,cls='primary',ico='')=>'<button class="'+cls+'" data-act="'+action+'">'+(ico?icon(ico):'')+esc(label)+'</button>';
 function updateNav(){ $('nav').innerHTML=navs.map(([k,t])=>'<button data-page="'+k+'" class="'+(k===page?'active':'')+'" '+(k===page?'aria-current="page"':'')+'>'+icon(k)+esc(t)+'</button>').join('');$('crumb').textContent=navs.find(x=>x[0]===page)[1];}
 function go(p){page=p;search='';filt='';$('side').classList.remove('open');render();window.scrollTo(0,0)}
@@ -72,7 +72,7 @@ if(b==='backup')return backup();if(b==='import')return $('import-file').click();
 document.addEventListener('click',e=>{const nav=e.target.closest('[data-page]'),a=e.target.closest('[data-act]');if(nav)go(nav.dataset.page);if(a)act(a.dataset.act)});
 $('content').addEventListener('input',e=>{if(e.target.id==='search'){search=e.target.value;redraw()}});
 $('content').addEventListener('change',async e=>{if(e.target.id==='filter'){filt=e.target.value;render()}if(e.target.id==='check-date'){day=e.target.value||dateKey();render()}if(e.target.dataset.check){const x=data.checks.find(x=>x.id===e.target.dataset.check);x.done=e.target.checked;if(!await save())return false;render()}});
-$('form').addEventListener('submit',async e=>{e.preventDefault();let values=Object.fromEntries(new FormData(e.target));try{if(await submitAction(values)!==false)$('modal').close()}catch(err){$('error').textContent=err.message}});
+$('form').addEventListener('submit',async e=>{e.preventDefault();const button=$('form').querySelector('button[type=submit]');if(button.disabled)return;button.disabled=true;let values=Object.fromEntries(new FormData(e.target));try{if(await submitAction(values)!==false)$('modal').close()}catch(err){$('error').textContent=err.message}finally{button.disabled=false}});
 $('close').onclick=$('cancel').onclick=()=>$('modal').close();$('menu').onclick=()=>$('side').classList.toggle('open');$('backup').onclick=backup;
 $('import-file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const x=JSON.parse(await f.text());const keys=['items','needs','loans','checks','programs'];if(!keys.every(k=>Array.isArray(x[k])&&x[k].every(y=>y&&typeof y.id==='string'&&/^[\w-]+$/.test(y.id)))||!x.programs.length)throw Error('Format bukan cadangan KKN 67.');if(confirm('Ganti semua data saat ini dengan cadangan ini?')){data=x;if(!await save())return false;render();toast('Cadangan dipulihkan.')}}catch(err){toast('Gagal mengimpor: '+err.message)}e.target.value=''};
 $('today').textContent=new Date().toLocaleDateString('id-ID',{timeZone:'Asia/Jakarta',weekday:'short',day:'numeric',month:'long',year:'numeric'});render();

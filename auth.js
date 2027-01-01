@@ -23,7 +23,7 @@ async function profile(user){
 if(!client){say(window.KKN_ERROR||'Supabase belum dikonfigurasi. Ikuti README terlebih dahulu.',true);for(const x of document.querySelectorAll('.login-box input,.login-box button,.login-box select'))x.disabled=true}
 else{
  form.onsubmit=async e=>{
-  e.preventDefault();if(busy)return;busy=true;submit.disabled=true;say('Memproses…');
+  e.preventDefault();if(busy)return;busy=true;submit.disabled=true;submit.classList.add('is-busy');submit.setAttribute('aria-busy','true');say('Memproses autentikasi…');
   const v=Object.fromEntries(new FormData(form));
   try{
    if(!/^[0-9]{9,15}$/.test(v.nim))throw Error('Masukkan NIM yang benar (9–15 digit).');
@@ -44,7 +44,7 @@ else{
   }catch(err){
     const msg=err.message||'Terjadi kesalahan.';
     say(/invalid login credentials/i.test(msg)?'NIM atau kata sandi tidak benar.':/already registered|already exists/i.test(msg)?'NIM ini sudah terdaftar. Silakan login atau hubungi admin.':msg,true);
-  }finally{busy=false;submit.disabled=false;form.elements.password.value='';form.elements.confirm.value=''}
+  }finally{busy=false;submit.disabled=false;submit.classList.remove('is-busy');submit.removeAttribute('aria-busy');form.elements.password.value='';form.elements.confirm.value=''}
  };
  el('reset').onclick=()=>say('Karena login tidak memakai email, pemulihan mandiri tidak tersedia. Hubungi admin untuk verifikasi identitas dan pendaftaran ulang. Jangan kirim kata sandi.');
  client.auth.getSession().then(({data})=>{if(data.session)profile(data.session.user).catch(e=>say(e.message,true))});

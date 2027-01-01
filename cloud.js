@@ -5,7 +5,7 @@ const sections=['items','needs','loans','checks','programs','agenda','finance','
 const copy=x=>JSON.parse(JSON.stringify(x));
 const sectionFor={...maps,item:'items',need:'needs',loan:'loans',check:'checks'};
 function canWrite(s){
- if(!currentProfile?.approved)return false;
+ if(!currentProfile?.approved||currentProfile.role==='viewer')return false;
  const {role,division}=currentProfile;
  return role==='admin'||['Ketua','Wakil Ketua'].includes(division)||['programs','daily','logs'].includes(s)||
  (division==='Perlengkapan'&&['items','needs','loans','checks'].includes(s))||
@@ -74,7 +74,7 @@ act=async function(a){
   openForm('Kelola akses '+p.name,[
    field('approved','Status','select',p.approved?'yes':'no',[['yes','Disetujui'],['no','Belum disetujui / dicabut']]),
    field('division','Divisi resmi','select',p.approved?p.division:KKN_DIVISIONS.includes(p.requested_division)?p.requested_division:'Lainnya',KKN_DIVISIONS),
-   field('role','Peran','select',p.role,[['member','Peserta'],['admin','Admin']])
+   field('role','Peran','select',p.role,[['member','Peserta'],['admin','Admin'],['viewer','DPL (baca saja)']])
   ],async v=>{
    const {error}=await db.rpc('kkn_manage_member',{p_user_id:p.id,p_approved:v.approved==='yes',p_division:v.division,p_role:v.role});
    if(error)throw error;await loadAccounts();await loadData();render();toast('Akses peserta diperbarui.');

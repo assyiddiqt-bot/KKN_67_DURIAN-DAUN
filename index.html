@@ -6,8 +6,8 @@
   <meta name="description" content="Portal anggota KKN 67 UMP Kelompok 48 Desa Durian Daun Tahun 2027.">
   <meta name="theme-color" content="#163b2c">
   <title>Masuk | KKN 67 Kelompok 48</title>
-  <link rel="stylesheet" href="login.css?v=31">
-</head>
+  <link rel="stylesheet" href="login.css?v=110">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#264f37"><link rel="stylesheet" href="login-v11.css?v=110"></head>
 <body>
   <main class="portal">
     <section class="identity" aria-labelledby="group-title">
@@ -34,7 +34,7 @@
       <div class="pattern" aria-hidden="true"></div>
     </section>
     <section class="access" aria-labelledby="login-title">
-      <div class="access-head"><span class="small-group">PORTAL ANGGOTA</span><span class="access-tag"><span></span> Akses terbatas</span></div>
+      <div class="access-head"><span class="small-group">PORTAL ANGGOTA</span><button type="button" id="login-theme" class="auth-link" aria-label="Ganti tema">◐ Tema</button><span class="access-tag"><span></span> Akses terbatas</span></div>
       <div class="login-content">
         <div class="welcome-logo"><img src="assets/logo-durian-daun.png" alt="Logo resmi kelompok KKN Desa Durian Daun"></div>
         <p class="greeting">Selamat datang di Kelompok 48</p>
@@ -49,7 +49,7 @@
               <label>Divisi<select name="division" id="division"></select></label>
             </div>
             <label>NIM<input name="nim" type="text" inputmode="numeric" autocomplete="username" pattern="[0-9]{9,15}" maxlength="15" required placeholder="Masukkan NIM"></label>
-            <label>Kata sandi<input name="password" type="password" autocomplete="current-password" minlength="8" maxlength="72" required placeholder="Minimal 8 karakter"></label>
+            <label>Kata sandi<span class="password-wrap"><input name="password" type="password" id="password" autocomplete="current-password" minlength="8" maxlength="72" required placeholder="Minimal 8 karakter"><button id="reveal-password" type="button" class="reveal" aria-pressed="false">Lihat</button></span></label><div id="strength" hidden><div class="strength-track"><i id="strength-fill"></i></div><small id="strength-label">Kekuatan kata sandi</small></div>
             <label id="confirm-label" hidden>Ulangi kata sandi<input name="confirm" type="password" autocomplete="new-password" minlength="8" maxlength="72"></label>
             <button class="login-button" id="auth-submit" type="submit">Masuk</button>
           </form>
@@ -61,5 +61,5 @@
       <footer><span>© 2027 Kelompok 48 KKN UMP</span><span>Desa Durian Daun</span></footer>
     </section>
   </main>
-<script src="./supabase-sdk.js"></script><script>if(!window.supabase)document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"><\/script>')</script><script src="config.js?v=3"></script><script src="supabase-client.js?v=3"></script><script src="auth.js?v=31"></script></body>
+<script src="./supabase-sdk.js"></script><script>if(!window.supabase)document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"><\/script>')</script><script src="config.js?v=110"></script><script src="supabase-client.js?v=110"></script><script src="auth.js?v=110"></script><script src="login-v11.js?v=110"></script><script src="pwa.js?v=110"></script></body>
 </html>

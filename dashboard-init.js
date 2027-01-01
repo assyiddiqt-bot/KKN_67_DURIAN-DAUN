@@ -1,28 +1,27 @@
 "use strict";
 function gateMessage(message){
- document.body.classList.add('locked');$('gate').textContent=message+' ';
- const a=document.createElement('a');a.href='index.html';a.textContent='Kembali ke halaman login';$('gate').append(a);
+ document.body.classList.add('locked');window.kknLoad(message,0,true);
 }
 let userId;
 async function refresh(quiet=false){
  if(saving||loading||$('modal').open||(!quiet&&page==='access'))return;
- if(quiet&&(document.activeElement?.matches('input,textarea,select')||page==='access'||extraPages[page]))return;
+ if(quiet&&(document.activeElement?.matches('input,textarea,select')||page==='access'||extraPages[page]||v5Pages[page]||v10Pages[page]||v11Pages[page]))return;
  loading=true;
  try{
   currentProfile=await getProfile(userId);
-  await loadData();render();if(!quiet)toast('Data terbaru dimuat.');
+  await loadData();if(v5Pages[page]||page==='report10'||page==='report11')await v5Load(true);if(v10Pages[page]||page==='dashboard'||page==='timeline11'||page==='report11')await v10Load(true);if(v11Pages[page]||page==='dashboard')await v11Load(true);render();if(!quiet)toast('Data terbaru dimuat.');
  }catch(e){if(!quiet)toast(e.message);if(/akses|disetujui/i.test(e.message)){data=normalizeGroup(initial());baseline=null;gateMessage(e.message)}}
  finally{loading=false}
 }
 async function start(){
  if(!db){gateMessage(window.KKN_ERROR||'Supabase belum dikonfigurasi. Ikuti README.');return}
  try{
-  const {data:session,error}=await db.auth.getSession();if(error)throw error;
+  window.kknLoad('Memeriksa sesi autentikasi…',30);const {data:session,error}=await db.auth.getSession();if(error)throw error;
   if(!session.session){location.replace('index.html');return}
-  userId=session.session.user.id;currentProfile=await getProfile(userId);await loadData();
+  userId=session.session.user.id;window.kknLoad('Memverifikasi akun dan hak akses…',55);currentProfile=await getProfile(userId);window.kknLoad('Memuat data kelompok…',75);await loadData();
   if(currentProfile.role==='admin'){navGroups.push(['ADMIN AKUN',[['access','Persetujuan akun','members']]]);navs.push(['access','Persetujuan akun']);await loadAccounts()}
   $('identity').innerHTML='<div class="avatar">48</div><div><strong>'+esc(currentProfile.name||'Peserta KKN')+'</strong><small>'+esc(currentProfile.division)+' · '+esc(currentProfile.role)+'</small></div>';
-  render();document.body.classList.remove('locked');
+  window.kknLoad('Workspace siap digunakan',100);render();document.body.classList.remove('locked');
   $('refresh').onclick=()=>refresh(false);
   $('change-password').onclick=()=>openForm('Ganti kata sandi',[
     field('old','Kata sandi lama','password',''),
