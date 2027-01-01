@@ -7,7 +7,7 @@ let v5Rows={reviews:[],requests:[],tests:[],attempts:[]},v5Loaded=false,v5Loadin
 const v5Active=()=>p31All().filter(p=>!p.archived);
 const v5Name=id=>data.programs.find(p=>p.id===id)?.name||'Umum / tanpa proker';
 const v5Review=id=>v5Rows.reviews.find(r=>r.program_id===id);
-const v5Write=()=>!!currentProfile?.approved&&currentProfile.role!=='viewer';
+const v5Write=()=>!!currentProfile?.approved&&!['viewer','dpl'].includes(currentProfile.role);
 const v5Options=(ps=v5Active())=>ps.map(p=>[p.id,p.name]);
 const v5Find=id=>data.programs.find(p=>p.id===id);
 const v5Cell=x=>'<td>'+esc(x??'—')+'</td>';

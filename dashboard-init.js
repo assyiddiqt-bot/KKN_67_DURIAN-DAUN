@@ -5,11 +5,11 @@ function gateMessage(message){
 let userId;
 async function refresh(quiet=false){
  if(saving||loading||$('modal').open||(!quiet&&page==='access'))return;
- if(quiet&&(document.activeElement?.matches('input,textarea,select')||page==='access'||extraPages[page]||v5Pages[page]||v10Pages[page]||v11Pages[page]))return;
+ if(quiet&&(document.activeElement?.matches('input,textarea,select')||page==='access'||extraPages[page]||v5Pages[page]||v10Pages[page]||v11Pages[page]||v12Pages[page]))return;
  loading=true;
  try{
   currentProfile=await getProfile(userId);
-  await loadData();if(v5Pages[page]||page==='report10'||page==='report11')await v5Load(true);if(v10Pages[page]||page==='dashboard'||page==='timeline11'||page==='report11')await v10Load(true);if(v11Pages[page]||page==='dashboard')await v11Load(true);render();if(!quiet)toast('Data terbaru dimuat.');
+  await loadData();if(v5Pages[page]||page==='report10'||page==='report11')await v5Load(true);if(v10Pages[page]||page==='dashboard'||page==='timeline11'||page==='report11')await v10Load(true);if(v11Pages[page]||page==='dashboard')await v11Load(true);if(v12Pages[page]||v12DPL())await v12Load(true);render();if(!quiet)toast('Data terbaru dimuat.');
  }catch(e){if(!quiet)toast(e.message);if(/akses|disetujui/i.test(e.message)){data=normalizeGroup(initial());baseline=null;gateMessage(e.message)}}
  finally{loading=false}
 }
